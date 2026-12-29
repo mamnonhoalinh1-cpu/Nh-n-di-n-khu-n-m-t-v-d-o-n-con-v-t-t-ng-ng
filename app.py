@@ -1,4 +1,4 @@
-import cv2
+import os
 import gradio as gr
 import numpy as np
 from ultralytics import YOLO
@@ -44,7 +44,9 @@ demo = gr.Interface(
     title="Nhận diện & đếm đối tượng",
     description="Bản mẫu chạy trên máy chủ Gradio / Hugging Face Spaces.",
 )
-
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 7860))
+    demo.launch(server_name="0.0.0.0", server_port=port)
 if __name__ == "__main__":
    import os
 
